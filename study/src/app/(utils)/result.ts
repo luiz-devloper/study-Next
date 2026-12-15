@@ -1,29 +1,26 @@
-export class Result<T, E> {
-    statusCode = 200;
+// (utils)/result.ts
+type Success<T> = {
+    isSuccess: true;
+    value: T;
+    error: null;
+    statusCode: number;
+};
 
-    private constructor(
-        public readonly isSuccess: boolean,
-        private readonly error: E | null,
-        private readonly value: T | null,
-    ) {}
+type Failure<E> = {
+    isSuccess: false;
+    value: null;
+    error: E;
+    statusCode: number;
+};
 
-    static ok<T>(value: T): Result<T, never> {
-        return new Result<T, never>(true, null, value);
-    }
+export type Result<T, E> = Success<T> | Failure<E>;
 
-    static fail<E>(error: E): Result<never, E> {
-        return new Result<never, E>(false, error, null);
-    }
+export const Result = {
+    ok<T>(value: T, statusCode = 200): Success<T> {
+        return { isSuccess: true, value, error: null, statusCode };
+    },
 
-     getValue(){
-        return this.value
-    }
-
-    getError(): E | null {
-        return this.error;
-    }
-
-    setStatusCode(statusCode: number) {
-        this.statusCode = statusCode;
-    }
-}
+    fail<E>(error: E, statusCode = 500): Failure<E> {
+        return { isSuccess: false, value: null, error, statusCode };
+    },
+};

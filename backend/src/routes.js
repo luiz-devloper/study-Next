@@ -36,4 +36,10 @@ export function setRoutes(app) {
             res.status(200).json({ result: "task atualizada com sucesso" })
             return;
         })
+        .delete((req, res) => {
+            const { id } = req.body;
+            const result = service.delete(id);
+            res.status(200).json(result)
+            return;
+        })
 }

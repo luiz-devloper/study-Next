@@ -1,11 +1,11 @@
-import { randomUUIDv7 } from "crypto";
+import { randomUUID } from "crypto";
 
 
 export class TaskService {
     #data = new Set([]);
 
     postTask(task) {
-        task["id"] = randomUUIDv7(); 
+        task["id"] = randomUUID(); 
         this.#data.add(task)
     }
 
@@ -29,4 +29,12 @@ export class TaskService {
         Object.assign(task, rest) // altera o mesmo objeto que está no Set
         return task
     }
+
+    delete(id) {
+        const task = this.findById(id)
+        if (!task) return null
+        this.#data.delete(task)
+
+        return this.getTasks();
+    }   
 }

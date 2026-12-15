@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Links, Navigation } from "./(components)/navigation";
 import "./index.css"
 import "./globals.css";
+import { Suspense } from "react";
+import { TaskModal } from "./(components)/modal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +34,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     }
   ]
 
+  const onSave = async (task: TaskModel) => {
+    console.log("teste")
+  }
+
   return (
     <html
       lang="en"
@@ -41,11 +47,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
 
         <header className="teste">
-          <Navigation links={links}></Navigation>
+          <Suspense fallback={ <NavigationSkeleton />}>
+                    <Navigation links={links} />
+          </Suspense>
+
         </header>
 
         {children}
+
+        <TaskModal></TaskModal>
       </body>
     </html>
   );
+}
+
+function NavigationSkeleton() {
+    return (
+        <nav className="flex gap-4 p-4">
+            <span>Home</span>
+            <span>Tasks</span>
+        </nav>
+    );
 }
